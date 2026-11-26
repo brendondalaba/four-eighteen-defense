@@ -1,0 +1,30 @@
+---
+type Props = {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  align?: "start" | "center";
+  /** Heading level; sections default to h2. */
+  as?: "h1" | "h2";
+  class?: string;
+};
+
+const {
+  eyebrow,
+  title,
+  description,
+  align = "start",
+  as: Tag = "h2",
+  class: className = "",
+} = Astro.props;
+const centered = align === "center";
+---
+
+<div class:list={["flex max-w-2xl flex-col gap-4", centered && "mx-auto items-center text-center", className]}>
+  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+  <Tag class="text-balance font-bold font-display text-4xl uppercase leading-[0.95] tracking-tight sm:text-5xl">
+    {title}
+  </Tag>
+  {description && <p class="text-base text-muted-foreground leading-7 sm:text-lg">{description}</p>}
+  <slot />
+</div>

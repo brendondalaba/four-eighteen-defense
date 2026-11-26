@@ -1,0 +1,110 @@
+---
+import ArrowRight from "heroicons/24/outline/arrow-right.svg";
+import LockClosed from "heroicons/24/outline/lock-closed.svg";
+import Button from "@/components/Button.astro";
+import Field from "@/components/Field.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const next = [
+  {
+    title: "We reply",
+    body: "Our training coordinator reviews your inquiry and reaches out directly.",
+  },
+  {
+    title: "Consultation & walkthrough",
+    body: "We learn your facility, ministries, and current security posture.",
+  },
+  {
+    title: "Plan & schedule",
+    body: "We build your policies and pick the training format that fits your team.",
+  },
+];
+---
+
+<BaseLayout
+  title="Contact Us"
+  description="Request church security training from 4:18 Defense. Send a secure inquiry directly to our training coordinator."
+>
+  <section class="mx-auto grid w-full max-w-6xl gap-16 px-4 pt-20 pb-24 sm:px-6 sm:pt-28 lg:grid-cols-[2fr_3fr] lg:gap-20 lg:px-8">
+    <div class="flex flex-col gap-10">
+      <div class="flex flex-col gap-4">
+        <p class="eyebrow">Secure Inquiry</p>
+        <h1 class="text-balance font-bold font-display text-5xl uppercase leading-[0.92] tracking-tight sm:text-6xl">
+          Request training.
+        </h1>
+        <p class="text-lg text-muted-foreground leading-8">
+          A direct line to our training coordinator. Tell us about your church and the training you're interested in.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-6">
+        <h2 class="font-display font-semibold text-muted-foreground text-sm uppercase tracking-[0.2em]">
+          What happens next
+        </h2>
+        <ol class="flex flex-col">
+          {
+            next.map((step, i) => (
+              <li class="flex gap-5 border-t py-5">
+                <span class="font-bold font-display text-2xl text-muted-foreground leading-none">0{i + 1}</span>
+                <div class="flex flex-col gap-1">
+                  <h3 class="font-bold font-display text-lg uppercase leading-none tracking-tight">{step.title}</h3>
+                  <p class="text-muted-foreground text-sm leading-6">{step.body}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+
+    <!--
+      Netlify Forms: Netlify detects this form in the built HTML (data-netlify) and emails submissions
+      to the addresses set under Site configuration → Forms → Form notifications.
+    -->
+    <form
+      name="training-inquiry"
+      method="POST"
+      action="/contact-us/thanks"
+      data-netlify="true"
+      netlify-honeypot="website"
+      class="flex flex-col gap-6 rounded-xl border bg-surface p-6 text-surface-foreground sm:p-10"
+    >
+      <input type="hidden" name="form-name" value="training-inquiry" />
+      <p class="hidden">
+        <label>Leave this field empty <input name="website" tabindex="-1" autocomplete="off" /></label>
+      </p>
+
+      <div class="grid gap-6 sm:grid-cols-2">
+        <Field label="First name" name="first-name" autocomplete="given-name" required />
+        <Field label="Last name" name="last-name" autocomplete="family-name" required />
+        <Field label="Email" name="email" type="email" autocomplete="email" required />
+        <Field label="Phone" name="phone" type="tel" autocomplete="tel" />
+        <Field label="Organization name" name="organization" autocomplete="organization" required class="sm:col-span-2" />
+        <Field
+          label="Organization address"
+          name="organization-address"
+          autocomplete="street-address"
+          class="sm:col-span-2"
+        />
+        <Field
+          label="What training are you interested in?"
+          name="training-interest"
+          type="textarea"
+          placeholder="Full program, a specific session, policy development, team size, preferred format…"
+          class="sm:col-span-2"
+        />
+      </div>
+
+      <div class="flex flex-col gap-4 border-t pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <p class="flex items-center gap-2 text-muted-foreground text-xs">
+          <LockClosed class="size-4 shrink-0" aria-hidden="true" />
+          Sent over an encrypted connection.
+        </p>
+        <Button type="submit" size="lg">
+          Send Inquiry
+          <ArrowRight />
+        </Button>
+      </div>
+    </form>
+  </section>
+</BaseLayout>

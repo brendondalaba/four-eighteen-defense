@@ -1,0 +1,30 @@
+---
+import ArrowRight from "heroicons/24/outline/arrow-right.svg";
+import Button from "@/components/Button.astro";
+import { cta } from "@/data/site";
+
+type Props = {
+  title?: string;
+  description?: string;
+};
+
+const {
+  title = "Equip your team before it's needed.",
+  description = "Start with a consultation and a walkthrough of your facility. We'll build the plan, train your people, and stay with you after.",
+} = Astro.props;
+---
+
+<section class="bg-inverse text-inverse-foreground">
+  <div class="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-16 sm:px-6 sm:py-20 md:flex-row md:items-end md:justify-between lg:px-8">
+    <div class="flex max-w-2xl flex-col gap-4">
+      <h2 class="text-balance font-bold font-display text-4xl uppercase leading-[0.95] tracking-tight sm:text-5xl">
+        {title}
+      </h2>
+      <p class="text-inverse-muted-foreground text-lg leading-8">{description}</p>
+    </div>
+    <Button href={cta.href} variant="inverse" size="lg">
+      {cta.label}
+      <ArrowRight />
+    </Button>
+  </div>
+</section>

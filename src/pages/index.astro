@@ -1,0 +1,239 @@
+---
+import { Image } from "astro:assets";
+import AcademicCap from "heroicons/24/outline/academic-cap.svg";
+import ArrowRight from "heroicons/24/outline/arrow-right.svg";
+import MagnifyingGlass from "heroicons/24/outline/magnifying-glass.svg";
+import ShieldCheck from "heroicons/24/outline/shield-check.svg";
+import classroom from "@/assets/images/classroom-session.jpg";
+import entrance from "@/assets/images/entrance-greeters.jpg";
+import Button from "@/components/Button.astro";
+import CtaBand from "@/components/CtaBand.astro";
+import SectionHeading from "@/components/SectionHeading.astro";
+import ThreatLevel from "@/components/ThreatLevel.astro";
+import { formats, pillars, sessions } from "@/data/program";
+import { cta, site } from "@/data/site";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const facts = [
+  { value: "6", unit: "hrs", label: "Of hands-on instruction" },
+  { value: "3", unit: "sessions", label: "From detection to active threat" },
+  { value: "On", unit: "site", label: "Trained in your own building" },
+  { value: "LEO", unit: "led", label: "Active & veteran law enforcement" },
+];
+
+const approach = [
+  {
+    icon: MagnifyingGlass,
+    title: "We Assess",
+    body: "An initial consultation and a walkthrough of your facility to understand your layout, ministries, and current security posture.",
+  },
+  {
+    icon: AcademicCap,
+    title: "We Train",
+    body: "Written policies built for your church, then practical, hands-on instruction for your team, in your building, on your schedule.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "You Defend",
+    body: "A prepared team with clear procedures and the why behind them, backed by ongoing support as you refine your approach.",
+  },
+];
+---
+
+<BaseLayout>
+  <!-- Hero -->
+  <section class="relative isolate overflow-hidden bg-overlay text-overlay-foreground">
+    <Image
+      src={entrance}
+      alt="Two safety team members greeting families as they arrive at a church entrance"
+      widths={[640, 1024, 1600, 2400]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+      class="photo absolute inset-0 -z-10 size-full object-cover object-[30%_50%] opacity-50"
+    />
+    <div class="absolute inset-0 -z-10 bg-linear-to-r from-overlay via-overlay/75 to-overlay/10"></div>
+    <div class="absolute inset-x-0 bottom-0 -z-10 h-40 bg-linear-to-t from-overlay to-transparent"></div>
+
+    <div class="mx-auto flex min-h-[calc(100svh-4rem)] w-full max-w-6xl flex-col justify-end gap-8 px-4 pt-32 pb-16 sm:px-6 sm:pb-24 lg:px-8">
+      <p class="eyebrow text-overlay-muted-foreground">Church Security Training</p>
+      <h1 class="font-bold font-display text-6xl uppercase leading-[0.88] tracking-tight sm:text-8xl">
+        We assess.<br />
+        We train.<br />
+        <span class="text-overlay-muted-foreground">You defend.</span>
+      </h1>
+      <p class="max-w-xl text-lg text-overlay-muted-foreground leading-8">
+        Practical security training for churches and Christian organizations, led by active and veteran law enforcement
+        officers, so God's people can gather, build, and grow in peace.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <Button href={cta.href} variant="overlay" size="lg">
+          {cta.label}
+          <ArrowRight />
+        </Button>
+        <Button href="/training" variant="overlay-outline" size="lg">View the Program</Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Facts -->
+  <section aria-label="Program at a glance" class="border-b">
+    <dl class="mx-auto grid w-full max-w-6xl grid-cols-2 gap-px bg-border lg:grid-cols-4">
+      {
+        facts.map((fact) => (
+          <div class="flex flex-col gap-1 bg-background px-4 py-8 sm:px-6 lg:px-8">
+            <dt class="order-2 text-muted-foreground text-sm">{fact.label}</dt>
+            <dd class="order-1 font-bold font-display text-4xl uppercase tracking-tight">
+              {fact.value}
+              <span class="ml-1 font-semibold text-lg text-muted-foreground tracking-[0.12em]">{fact.unit}</span>
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <!-- Approach -->
+  <section class="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
+    <SectionHeading
+      eyebrow="Our Approach"
+      title="Ready before the moment comes."
+      description="Every engagement follows the same disciplined path, from first conversation to a team that knows exactly what to do."
+    />
+    <ol class="mt-14 grid gap-px overflow-hidden rounded-xl border bg-border md:grid-cols-3">
+      {
+        approach.map((step, i) => (
+          <li class="flex flex-col gap-5 bg-surface p-8 text-surface-foreground">
+            <div class="flex items-center justify-between">
+              <step.icon class="size-8" aria-hidden="true" />
+              <span class="font-display font-semibold text-muted-foreground text-sm tracking-[0.2em]">0{i + 1}</span>
+            </div>
+            <h3 class="font-bold font-display text-3xl uppercase tracking-tight">{step.title}</h3>
+            <p class="text-muted-foreground leading-7">{step.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <!-- Pillars -->
+  <section class="border-y bg-surface text-surface-foreground">
+    <div class="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-2 lg:gap-20 lg:px-8">
+      <div class="relative">
+        <Image
+          src={classroom}
+          alt="A room of church volunteers taking notes during a classroom training session"
+          widths={[640, 1024, 1400]}
+          sizes="(min-width: 1024px) 560px, 100vw"
+          class="photo aspect-4/5 w-full rounded-xl border object-cover object-[60%_50%]"
+        />
+        <p class="absolute bottom-4 left-4 rounded-md bg-overlay/80 px-3 py-2 font-display font-semibold text-overlay-foreground text-xs uppercase tracking-[0.2em] backdrop-blur">
+          Anchored in Nehemiah 4
+        </p>
+      </div>
+      <div class="flex flex-col gap-10">
+        <SectionHeading
+          eyebrow="Our Mission"
+          title="Three pillars of security implementation."
+          description="We help churches and Christian organizations through training, organizing, and educating, so your team stays ever vigilant and God's people can build and grow for generations to come."
+        />
+        <ol class="flex flex-col">
+          {
+            pillars.map((pillar) => (
+              <li class="flex gap-6 border-t py-6">
+                <span class="font-display font-semibold text-muted-foreground text-sm tracking-[0.2em]">
+                  {pillar.number}
+                </span>
+                <div class="flex flex-col gap-1">
+                  <h3 class="font-bold font-display text-2xl uppercase tracking-tight">{pillar.title}</h3>
+                  <p class="text-muted-foreground">{pillar.tagline}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+        <Button href="/mission" variant="outline" class="w-fit">
+          Read Our Mission
+          <ArrowRight />
+        </Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Program -->
+  <section class="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
+    <div class="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+      <SectionHeading
+        eyebrow="The Program"
+        title="Training built for the real world."
+        description="Three sessions that move your team from early detection and verbal de-escalation, through the gray zone, to decisive response against active lethal threats."
+      />
+      <Button href="/training" variant="outline" class="w-fit">
+        Full Curriculum
+        <ArrowRight />
+      </Button>
+    </div>
+    <ol class="mt-14 grid gap-6 lg:grid-cols-3">
+      {
+        sessions.map((session) => (
+          <li class="flex flex-col gap-6 rounded-xl border bg-surface p-8 text-surface-foreground">
+            <div class="flex items-center justify-between gap-4">
+              <span class="font-display font-semibold text-muted-foreground text-sm uppercase tracking-[0.2em]">
+                Session {session.number}
+              </span>
+              <ThreatLevel level={session.level} />
+            </div>
+            <div class="flex flex-col gap-1">
+              <h3 class="font-bold font-display text-3xl uppercase leading-none tracking-tight">{session.title}</h3>
+              <p class="font-display font-semibold text-muted-foreground uppercase tracking-[0.12em]">
+                {session.subtitle}
+              </p>
+            </div>
+            <ul class="flex flex-col gap-2 border-t pt-6 text-sm">
+              {session.topics.map((topic) => (
+                <li class="flex gap-3">
+                  <span class="mt-2 h-px w-3 shrink-0 bg-foreground" aria-hidden="true" />
+                  {topic}
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="mt-6 grid gap-6 rounded-xl border p-8 md:grid-cols-[1fr_auto_auto] md:items-center md:gap-12">
+      <div>
+        <h3 class="font-bold font-display text-2xl uppercase tracking-tight">Two formats. One standard.</h3>
+        <p class="mt-1 text-muted-foreground">Six hours of instruction, scheduled around your volunteers.</p>
+      </div>
+      {
+        formats.map((format) => (
+          <div class="flex items-baseline gap-4 border-t pt-6 md:border-t-0 md:border-l md:pt-0 md:pl-12">
+            <span class="font-bold font-display text-3xl tracking-tight">{format.schedule}</span>
+            <span class="font-display font-semibold text-muted-foreground text-sm uppercase tracking-[0.12em]">
+              {format.title}
+            </span>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Scripture -->
+  <section class="border-t">
+    <figure class="mx-auto flex w-full max-w-4xl flex-col items-center gap-8 px-4 py-24 text-center sm:px-6 sm:py-32">
+      <p class="font-semibold font-serif text-7xl lining-nums leading-none sm:text-8xl">4:18</p>
+      <blockquote class="text-balance font-serif text-3xl italic leading-snug sm:text-4xl">
+        “{site.scripture.text}”
+      </blockquote>
+      <figcaption class="eyebrow">{site.scripture.reference} · {site.scripture.translation}</figcaption>
+      <Button href="/why-have-church-security-at-all" variant="ghost">
+        Why have church security at all?
+        <ArrowRight />
+      </Button>
+    </figure>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

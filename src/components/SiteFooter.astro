@@ -1,0 +1,44 @@
+---
+import Logo from "@/assets/brand/logo-stacked.svg";
+import { cta, nav, site } from "@/data/site";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t bg-surface text-surface-foreground">
+  <div class="mx-auto grid w-full max-w-6xl gap-12 px-4 py-16 sm:px-6 md:grid-cols-[auto_1fr_auto] md:gap-16 lg:px-8">
+    <a href="/" class="w-fit">
+      <span class="sr-only">4:18 Defense home</span>
+      <Logo class="h-32 w-auto" aria-hidden="true" />
+    </a>
+
+    <figure class="max-w-md self-center">
+      <blockquote class="font-serif text-2xl italic leading-snug">
+        “{site.scripture.text}”
+      </blockquote>
+      <figcaption class="mt-3 font-display font-semibold text-muted-foreground text-sm uppercase tracking-[0.2em]">
+        {site.scripture.reference} · {site.scripture.translation}
+      </figcaption>
+    </figure>
+
+    <nav aria-label="Footer">
+      <ul class="flex flex-col gap-3 font-display font-semibold text-sm uppercase tracking-[0.12em]">
+        {
+          [...nav, cta].map((item) => (
+            <li>
+              <a href={item.href} class="text-muted-foreground transition-colors duration-150 hover:text-foreground">
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+  <div class="border-t">
+    <div class="mx-auto flex w-full max-w-6xl flex-col gap-2 px-4 py-6 text-muted-foreground text-xs sm:flex-row sm:justify-between sm:px-6 lg:px-8">
+      <p>© {year} {site.name}. All rights reserved.</p>
+      <p class="font-display font-semibold uppercase tracking-[0.2em]">We assess. We train. You defend.</p>
+    </div>
+  </div>
+</footer>

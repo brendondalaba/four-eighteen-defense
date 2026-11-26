@@ -1,0 +1,123 @@
+---
+import CtaBand from "@/components/CtaBand.astro";
+import SectionHeading from "@/components/SectionHeading.astro";
+import { site } from "@/data/site";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+// TODO(client): The Augustine and Chrysostom quotes below could not be verified as direct quotations;
+// they read as paraphrases. Confirm sources with 4:18 Defense, or replace them. See docs/CONTENT-TODO.md.
+const quotes = [
+  {
+    theme: "Restraining Wrongdoing",
+    text: "Those who, by divine authority, defend the innocent and restrain the wicked act not from cruelty, but from love of order and peace.",
+    author: "Augustine of Hippo",
+  },
+  {
+    theme: "Guarding the Weak",
+    text: "To stand by and allow the wronged to suffer, when we are able to help, is itself a wrong; love requires that we defend the one who is oppressed.",
+    author: "John Chrysostom",
+  },
+  {
+    theme: "Providence and Means",
+    text: "He who has fixed the limits of our life has also entrusted to us its care; He provides the means and helps to preserve it, and makes us foresee dangers so that they may not overwhelm us unawares.",
+    author: "John Calvin",
+  },
+  {
+    theme: "The Sixth Commandment",
+    text: "The duties required in the sixth commandment are all careful studies, and lawful endeavors, to preserve the life of ourselves and others… by just defense thereof against violence.",
+    author: "Westminster Larger Catechism, Q. 135",
+  },
+  {
+    theme: "Preserving Life",
+    text: "This commandment, which forbids murder, implies a duty: that we should do what we can to preserve the life of others, and defend it.",
+    author: "Thomas Watson",
+  },
+];
+---
+
+<BaseLayout
+  title="Why Have Church Security at All?"
+  description="The biblical foundation for church security: trusting God does not remove our duty to protect the flock. Nehemiah 4:18 and voices from church history."
+>
+  <!-- Scripture hero -->
+  <section class="relative overflow-hidden border-b">
+    <span
+      class="pointer-events-none absolute -top-8 right-0 select-none font-semibold font-serif text-[16rem] text-muted lining-nums leading-none sm:text-[24rem]"
+      aria-hidden="true"
+    >
+      4:18
+    </span>
+    <div class="relative mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 pt-24 pb-20 sm:px-6 sm:pt-36 sm:pb-28 lg:px-8">
+      <p class="eyebrow">The Biblical Foundation</p>
+      <h1 class="sr-only">Why have church security at all?</h1>
+      <figure class="flex max-w-4xl flex-col gap-6">
+        <blockquote class="text-balance font-serif text-4xl italic leading-tight sm:text-6xl">
+          “{site.scripture.text}”
+        </blockquote>
+        <figcaption class="font-display font-semibold text-lg uppercase tracking-[0.2em]">
+          {site.scripture.reference}{" "}
+          <span class="text-muted-foreground">· {site.scripture.translation}</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Argument -->
+  <section class="mx-auto grid w-full max-w-6xl gap-10 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-2 lg:gap-20 lg:px-8">
+    <SectionHeading eyebrow="Why Church Security?" title="Trusting God does not remove our duty to protect." />
+    <div class="flex max-w-prose flex-col gap-6 text-lg text-muted-foreground leading-8">
+      <p>
+        Christians rightly confess that God is sovereign over every moment of our lives. Yet Scripture never presents that
+        confidence as a reason for carelessness. Trust in God and wise action are not rivals; they belong together.
+      </p>
+      <p>
+        Those entrusted with the care of a congregation are called to watch over the flock. Faithfulness means using the{" "}
+        <strong class="font-semibold text-foreground">tools and foresight</strong>{" "}God provides to guard the people in our
+        care, while resting in Him for the outcome.
+      </p>
+    </div>
+  </section>
+
+  <!-- History -->
+  <section class="border-y bg-surface text-surface-foreground">
+    <div class="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
+      <SectionHeading
+        eyebrow="Church History"
+        title="Historical Christian perspectives."
+        description="Across the centuries, faithful Christians have affirmed that trusting God and protecting the vulnerable belong together."
+      />
+      <ul class="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {
+          quotes.map((quote) => (
+            <li class="flex flex-col gap-5 rounded-xl border bg-background p-8">
+              <p class="font-display font-semibold text-muted-foreground text-sm uppercase tracking-[0.2em]">
+                {quote.theme}
+              </p>
+              <figure class="flex flex-1 flex-col justify-between gap-6">
+                <blockquote class="font-serif text-2xl leading-snug">“{quote.text}”</blockquote>
+                <figcaption class="border-t pt-4 font-display font-semibold uppercase tracking-[0.12em]">
+                  {quote.author}
+                </figcaption>
+              </figure>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Conclusion -->
+  <section class="mx-auto flex w-full max-w-3xl flex-col items-center gap-6 px-4 py-24 text-center sm:px-6 sm:py-32">
+    <p class="eyebrow">In Summary</p>
+    <h2 class="text-balance font-bold font-display text-4xl uppercase leading-[0.95] tracking-tight sm:text-5xl">
+      Guarding the flock faithfully.
+    </h2>
+    <p class="text-lg text-muted-foreground leading-8">
+      Trusting God's sovereignty and preparing wisely are not opposites. Thoughtful church security uses the tools and
+      foresight God provides to guard the flock, so that His people can gather to worship in peace, and those entrusted to
+      our care are faithfully protected.
+    </p>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

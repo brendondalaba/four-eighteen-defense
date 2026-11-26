@@ -1,0 +1,17 @@
+---
+// Three-segment escalation meter: how far up the threat ladder a session goes.
+type Props = { level: number; class?: string };
+
+const { level, class: className = "" } = Astro.props;
+const labels = ["Low", "Elevated", "Lethal"];
+---
+
+<div class:list={["flex items-center gap-3", className]}>
+  <span class="sr-only">Threat level: {labels[level - 1]}</span>
+  <div class="flex gap-1" aria-hidden="true">
+    {[1, 2, 3].map((n) => <span class:list={["h-1.5 w-6", n <= level ? "bg-foreground" : "bg-border"]} />)}
+  </div>
+  <span class="font-display font-semibold text-muted-foreground text-xs uppercase tracking-[0.2em]" aria-hidden="true">
+    {labels[level - 1]}
+  </span>
+</div>

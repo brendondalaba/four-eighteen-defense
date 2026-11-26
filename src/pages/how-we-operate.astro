@@ -1,0 +1,185 @@
+---
+import BookOpen from "heroicons/24/outline/book-open.svg";
+import CalendarDays from "heroicons/24/outline/calendar-days.svg";
+import ClipboardDocumentList from "heroicons/24/outline/clipboard-document-list.svg";
+import FaceSmile from "heroicons/24/outline/face-smile.svg";
+import HandRaised from "heroicons/24/outline/hand-raised.svg";
+import NoSymbol from "heroicons/24/outline/no-symbol.svg";
+import RectangleGroup from "heroicons/24/outline/rectangle-group.svg";
+import ShieldCheck from "heroicons/24/outline/shield-check.svg";
+import Signal from "heroicons/24/outline/signal.svg";
+import UserGroup from "heroicons/24/outline/user-group.svg";
+import hall from "@/assets/images/fellowship-hall.jpg";
+import CtaBand from "@/components/CtaBand.astro";
+import PageHero from "@/components/PageHero.astro";
+import SectionHeading from "@/components/SectionHeading.astro";
+import { formats } from "@/data/program";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const steps = [
+  {
+    title: "Consultation & Walkthrough",
+    body: "We begin with an initial consultation and a walkthrough of your facility to understand your layout, ministries, and current security posture.",
+  },
+  {
+    title: "Custom Policy Development",
+    body: "Based on what we learn, we develop security policies tailored to your church, your people, and your ministry priorities.",
+  },
+  {
+    title: "On-Site Hands-On Training",
+    body: "We train your team in your own building, with practical, hands-on instruction delivered in the format that fits your schedule.",
+  },
+  {
+    title: "Ongoing Support",
+    body: "Our partnership continues after training, helping your team stay prepared and refine its approach over time.",
+  },
+];
+
+const prepare = [
+  {
+    icon: RectangleGroup,
+    title: "Training Space",
+    body: "An open area such as a fellowship hall or sanctuary with room for movement drills, plus seating for classroom instruction.",
+  },
+  {
+    icon: ClipboardDocumentList,
+    title: "Volunteer Attire & Materials",
+    body: "Comfortable clothing and closed-toe shoes suited to hands-on movement. Bring a notebook and pen.",
+  },
+  {
+    icon: Signal,
+    title: "Communication Gear",
+    body: "The radios and earpieces your team already uses on Sundays, so communication protocols are practiced with your real equipment.",
+  },
+  {
+    icon: NoSymbol,
+    title: "Safe, Inert Training Tools",
+    body: "4:18 Defense provides all inert training tools used in scenarios. No live weapons are permitted in the training area at any time.",
+  },
+];
+
+const roles = [
+  {
+    icon: ShieldCheck,
+    title: "Security Team Members",
+    body: "The volunteers on the front line of protection, building the skills and coordination to respond with confidence.",
+  },
+  {
+    icon: BookOpen,
+    title: "Pastors, Elders & Ministry Directors",
+    body: "Church leaders who shape policy, set expectations, and support the team that carries out the safety plan.",
+  },
+  {
+    icon: FaceSmile,
+    title: "Children's Ministry Leaders",
+    body: "Those entrusted with the youngest in your congregation, preparing to keep classrooms and check-in areas secure.",
+  },
+  {
+    icon: UserGroup,
+    title: "Ushers",
+    body: "Positioned throughout the sanctuary during services, ushers are well placed to notice concerns and assist the team.",
+  },
+  {
+    icon: HandRaised,
+    title: "Greeters",
+    body: "The first faces at the door, offering a warm welcome while staying aware of who is entering the building.",
+  },
+];
+---
+
+<BaseLayout
+  title="How We Operate"
+  description="How 4:18 Defense works with your church: consultation and walkthrough, custom policies, on-site training in weeknight or Saturday formats, and ongoing support."
+>
+  <PageHero
+    eyebrow="How We Operate"
+    title="Training formats built around your ministry."
+    intro="Our standard program totals six hours of instruction, delivered in one of two adaptable formats to fit your volunteers' schedules."
+    image={hall}
+    imageAlt="An empty church fellowship hall set with round tables, a podium, and a wooden cross on the wall"
+    focus="50% 45%"
+  >
+    <ul class="mt-4 grid max-w-2xl gap-px overflow-hidden rounded-xl border border-overlay-foreground/20 bg-overlay-foreground/20 sm:grid-cols-2">
+      {
+        formats.map((format) => (
+          <li class="flex flex-col gap-2 bg-overlay/70 p-6 backdrop-blur">
+            <span class="flex items-center gap-2 font-display font-semibold text-overlay-muted-foreground text-xs uppercase tracking-[0.2em]">
+              <CalendarDays class="size-4" aria-hidden="true" />
+              {format.label}
+            </span>
+            <span class="font-bold font-display text-2xl uppercase tracking-tight">{format.title}</span>
+            <span class="text-overlay-muted-foreground text-sm">{format.detail}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </PageHero>
+
+  <!-- Process -->
+  <section class="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
+    <SectionHeading
+      eyebrow="The Process"
+      title="How we work with your church."
+      description="Every engagement follows four clear stages, from first conversation to long-term readiness."
+    />
+    <ol class="mt-14 grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+      {
+        steps.map((step, i) => (
+          <li class="flex flex-col gap-4 border-foreground border-t-2 pt-6">
+            <span class="font-display font-semibold text-muted-foreground text-sm uppercase tracking-[0.2em]">
+              Step 0{i + 1}
+            </span>
+            <h3 class="font-bold font-display text-2xl uppercase leading-tight tracking-tight">{step.title}</h3>
+            <p class="text-muted-foreground leading-7">{step.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <!-- Preparation -->
+  <section class="border-y bg-surface text-surface-foreground">
+    <div class="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
+      <SectionHeading
+        eyebrow="Before Training Day"
+        title="What your church should prepare."
+        description="A few simple preparations ensure every session runs smoothly, safely, and realistically."
+      />
+      <ul class="mt-14 grid gap-px overflow-hidden rounded-xl border bg-border sm:grid-cols-2">
+        {
+          prepare.map((item) => (
+            <li class="flex gap-5 bg-background p-8">
+              <item.icon class="size-7 shrink-0" aria-hidden="true" />
+              <div class="flex flex-col gap-2">
+                <h3 class="font-bold font-display text-xl uppercase tracking-tight">{item.title}</h3>
+                <p class="text-muted-foreground leading-7">{item.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Roles -->
+  <section class="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
+    <SectionHeading
+      eyebrow="Who Should Attend"
+      title="Training for every role in your ministry."
+      description="Church safety is a shared responsibility. Our training brings together the people who protect, lead, and welcome your congregation."
+    />
+    <ul class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        roles.map((role) => (
+          <li class="flex flex-col gap-4 rounded-xl border p-8">
+            <role.icon class="size-7" aria-hidden="true" />
+            <h3 class="font-bold font-display text-xl uppercase tracking-tight">{role.title}</h3>
+            <p class="text-muted-foreground leading-7">{role.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

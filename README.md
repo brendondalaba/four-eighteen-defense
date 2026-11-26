@@ -1,0 +1,36 @@
+# 4:18 Defense
+
+Marketing site for 4:18 Defense, a church security training company. Astro + Tailwind CSS v4, scaffolded from
+bd-style. Deployed on Netlify.
+
+```bash
+npm install
+npm run dev      # http://localhost:4321
+npm run check    # Biome + astro check
+npm run build    # static output in dist/
+```
+
+## Structure
+
+| Path | What |
+| --- | --- |
+| `src/pages/` | One file per page. URLs match the old Wix site, except `/blank` → `/mission` (301 in `netlify.toml`). |
+| `src/data/` | Site config, nav, and the program content (sessions, formats, pillars) shared across pages. |
+| `src/components/` | Header, footer, buttons, hero, CTA band, form field, threat-level meter. |
+| `src/styles/tokens.css` | Black-and-white, dark-first theme tokens. The only place colors live. |
+| `src/assets/brand/` | Logo SVGs used in the site (`fill="currentColor"`, so they follow the theme). |
+| `src/assets/images/` | Placeholder photos from the old site. See `docs/CONTENT-TODO.md`. |
+| `brand/` | Logo files for the client: SVG and 2000px PNG in black and white, plus the generator script. |
+
+## Brand
+
+- **Colors:** black and white only (pure neutrals). Dark theme by default; visitors can switch to light.
+- **Type:** Barlow Condensed (headings, labels), Barlow (body), Cormorant Garamond (scripture and "4:18").
+- **Icons:** [Heroicons](https://heroicons.com), 24px outline, imported as SVG components:
+  `import ShieldCheck from "heroicons/24/outline/shield-check.svg";`
+
+## Contact form
+
+The form on `/contact-us` uses Netlify Forms (`name="training-inquiry"`, with a honeypot field). After the first
+deploy, set notification emails in Netlify under **Forms → Form notifications**. Submissions redirect to
+`/contact-us/thanks`.

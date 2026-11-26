@@ -1,0 +1,15 @@
+---
+import Button from "@/components/Button.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Page Not Found">
+  <section class="mx-auto flex w-full max-w-2xl flex-col items-center gap-6 px-4 py-28 text-center sm:px-6 sm:py-40">
+    <p class="eyebrow">Error 404</p>
+    <h1 class="text-balance font-bold font-display text-5xl uppercase leading-[0.92] tracking-tight sm:text-6xl">
+      Off the map.
+    </h1>
+    <p class="text-lg text-muted-foreground leading-8">The page you're looking for doesn't exist or has moved.</p>
+    <Button href="/">Back to Home</Button>
+  </section>
+</BaseLayout>

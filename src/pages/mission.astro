@@ -1,0 +1,60 @@
+---
+import AcademicCap from "heroicons/24/outline/academic-cap.svg";
+import BookOpen from "heroicons/24/outline/book-open.svg";
+import ClipboardDocumentList from "heroicons/24/outline/clipboard-document-list.svg";
+import classroom from "@/assets/images/classroom-session.jpg";
+import CtaBand from "@/components/CtaBand.astro";
+import PageHero from "@/components/PageHero.astro";
+import { pillars } from "@/data/program";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const icons = [AcademicCap, ClipboardDocumentList, BookOpen];
+---
+
+<BaseLayout
+  title="Our Mission"
+  description="Training, organizing, and educating: the three pillars 4:18 Defense uses to help churches build security teams that last for generations."
+>
+  <PageHero
+    eyebrow="Our Mission"
+    title="Three pillars of security implementation."
+    intro="At 4:18 Defense, we help churches and Christian organizations through three core pillars of church security: Training, Organizing, and Educating."
+    image={classroom}
+    imageAlt="Church volunteers seated at tables during a classroom training session"
+  />
+
+  <section class="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
+    <div class="grid gap-8 lg:grid-cols-[1fr_2fr] lg:gap-20">
+      <p class="eyebrow h-fit">The Framework</p>
+      <p class="text-balance font-serif text-3xl leading-snug sm:text-4xl">
+        With a philosophy anchored in Nehemiah chapter 4, this framework keeps your team ever vigilant so God's people
+        can build and grow for generations to come.
+      </p>
+    </div>
+
+    <ol class="mt-20 flex flex-col">
+      {
+        pillars.map((pillar, i) => {
+          const Icon = icons[i];
+          return (
+            <li class="grid gap-6 border-t py-12 md:grid-cols-[8rem_1fr_2fr] md:gap-12">
+              <span class="font-bold font-display text-7xl text-muted-foreground leading-none tracking-tight">
+                {pillar.number}
+              </span>
+              <div class="flex flex-col gap-3">
+                {Icon && <Icon class="size-7" aria-hidden="true" />}
+                <h2 class="font-bold font-display text-4xl uppercase leading-none tracking-tight">{pillar.title}</h2>
+                <p class="font-display font-semibold text-muted-foreground uppercase tracking-[0.12em]">
+                  {pillar.tagline}
+                </p>
+              </div>
+              <p class="max-w-prose text-base text-muted-foreground leading-7 sm:text-lg sm:leading-8">{pillar.body}</p>
+            </li>
+          );
+        })
+      }
+    </ol>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

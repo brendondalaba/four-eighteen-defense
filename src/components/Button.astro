@@ -1,0 +1,58 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Variant = "primary" | "outline" | "ghost" | "overlay" | "overlay-outline" | "inverse";
+type Size = "sm" | "default" | "lg";
+
+type Props = {
+  href?: string;
+  variant?: Variant;
+  size?: Size;
+  type?: "button" | "submit";
+  class?: string;
+} & Omit<HTMLAttributes<"a">, "type">;
+
+const {
+  href,
+  variant = "primary",
+  size = "default",
+  type = "button",
+  class: className = "",
+  ...rest
+} = Astro.props;
+
+const base =
+  "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-display font-semibold uppercase tracking-[0.12em] transition-colors duration-150 disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4";
+
+const variants: Record<Variant, string> = {
+  primary: "bg-primary text-primary-foreground hover:bg-primary/85",
+  outline: "border border-input hover:bg-accent hover:text-accent-foreground",
+  ghost: "hover:bg-accent hover:text-accent-foreground",
+  // On top of photos: fixed colors, same in both themes.
+  overlay: "bg-overlay-foreground text-overlay hover:bg-overlay-foreground/85",
+  "overlay-outline":
+    "border border-overlay-foreground/60 text-overlay-foreground hover:bg-overlay-foreground/10",
+  // On an inverse band.
+  inverse: "bg-inverse-foreground text-inverse hover:bg-inverse-foreground/85",
+};
+
+const sizes: Record<Size, string> = {
+  sm: "h-8 px-3 text-xs",
+  default: "h-9 px-4 text-sm",
+  lg: "h-11 px-6 text-sm",
+};
+
+const classes = [base, variants[variant], sizes[size], className].join(" ");
+---
+
+{
+  href ? (
+    <a href={href} class={classes} {...rest}>
+      <slot />
+    </a>
+  ) : (
+    <button type={type} class={classes}>
+      <slot />
+    </button>
+  )
+}

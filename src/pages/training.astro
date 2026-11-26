@@ -1,0 +1,131 @@
+---
+import { Image } from "astro:assets";
+import ArrowRight from "heroicons/24/outline/arrow-right.svg";
+import CalendarDays from "heroicons/24/outline/calendar-days.svg";
+import hallway from "@/assets/images/hallway-drill.jpg";
+import lobby from "@/assets/images/lobby-de-escalation.jpg";
+import Button from "@/components/Button.astro";
+import CtaBand from "@/components/CtaBand.astro";
+import PageHero from "@/components/PageHero.astro";
+import SectionHeading from "@/components/SectionHeading.astro";
+import ThreatLevel from "@/components/ThreatLevel.astro";
+import { formats, sessions } from "@/data/program";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+// Placeholder photos for sessions 1 and 3; session 2 is text-only until real photos arrive.
+const photos = {
+  "01": {
+    src: lobby,
+    alt: "A safety team member and a church staff member talking calmly with an upset visitor in a lobby",
+    focus: "35% 50%",
+  },
+  "03": {
+    src: hallway,
+    alt: "Two safety team members moving down a church hallway holding blue inert training pistols",
+    focus: "50% 50%",
+  },
+} as const;
+---
+
+<BaseLayout
+  title="Training"
+  description="A three-session church security program: de-escalation, the gray zone between verbal and physical response, and active lethal threats."
+>
+  <PageHero
+    eyebrow="Available Training"
+    title="Training built for the real world."
+    intro="Our three-session program moves teams from early detection and verbal de-escalation, through the gray zone between verbal and physical response, to decisive action against active lethal threats, increasing situational awareness and safety at every stage."
+    image={hallway}
+    imageAlt="Two safety team members practicing a hallway clearing drill with inert training pistols"
+    focus="50% 40%"
+  />
+
+  <section class="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
+    <SectionHeading
+      eyebrow="Curriculum"
+      title="Three sessions. One escalation ladder."
+      description="Each session builds on the last, so your team learns not only what to do, but when to move to the next level of response."
+    />
+
+    <ol class="mt-16 flex flex-col gap-6">
+      {
+        sessions.map((session) => {
+          const photo = photos[session.number as keyof typeof photos];
+          return (
+            <li
+              class:list={[
+                "grid overflow-hidden rounded-xl border bg-surface text-surface-foreground",
+                photo && "lg:grid-cols-[2fr_3fr]",
+              ]}
+            >
+              {photo && (
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  widths={[640, 1024, 1400]}
+                  sizes="(min-width: 1024px) 460px, 100vw"
+                  class="photo aspect-video size-full object-cover lg:aspect-auto"
+                  style={`object-position: ${photo.focus}`}
+                />
+              )}
+              <div class="flex flex-col gap-6 p-8 sm:p-10">
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                  <span class="font-display font-semibold text-muted-foreground text-sm uppercase tracking-[0.2em]">
+                    Session {session.number}
+                  </span>
+                  <ThreatLevel level={session.level} />
+                </div>
+                <div class="flex flex-col gap-1">
+                  <h3 class="font-bold font-display text-4xl uppercase leading-none tracking-tight">{session.title}</h3>
+                  <p class="font-display font-semibold text-lg text-muted-foreground uppercase tracking-[0.12em]">
+                    {session.subtitle}
+                  </p>
+                </div>
+                <p class="max-w-prose text-muted-foreground leading-7">{session.summary}</p>
+                <ul class="grid gap-x-8 gap-y-3 border-t pt-6 text-sm sm:grid-cols-2">
+                  {session.topics.map((topic) => (
+                    <li class="flex gap-3">
+                      <span class="mt-2 h-px w-3 shrink-0 bg-foreground" aria-hidden="true" />
+                      {topic}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          );
+        })
+      }
+    </ol>
+  </section>
+
+  <section class="border-t bg-surface text-surface-foreground">
+    <div class="mx-auto grid w-full max-w-6xl gap-12 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-2 lg:px-8">
+      <SectionHeading
+        eyebrow="Formats"
+        title="Six hours, your schedule."
+        description="The standard program totals six hours of instruction, delivered in one of two formats to fit your volunteers."
+      >
+        <Button href="/how-we-operate" variant="outline" class="mt-2 w-fit">
+          How We Operate
+          <ArrowRight />
+        </Button>
+      </SectionHeading>
+      <ul class="grid gap-4 sm:grid-cols-2">
+        {
+          formats.map((format) => (
+            <li class="flex flex-col gap-4 rounded-xl border bg-background p-8">
+              <CalendarDays class="size-7" aria-hidden="true" />
+              <span class="font-display font-semibold text-muted-foreground text-sm uppercase tracking-[0.2em]">
+                {format.label}
+              </span>
+              <h3 class="font-bold font-display text-3xl uppercase leading-none tracking-tight">{format.title}</h3>
+              <p class="text-muted-foreground">{format.detail}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand title="Bring this training to your church." />
+</BaseLayout>

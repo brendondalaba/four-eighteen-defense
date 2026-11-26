@@ -1,0 +1,50 @@
+/* Brand type:
+ * - Barlow Condensed: headings, eyebrows, nav (uppercase, tactical)
+ * - Barlow: body and UI text
+ * - Cormorant Garamond: scripture and the "4:18" numerals (echoes the logo; use lining-nums)
+ */
+@import "@fontsource/barlow/400.css";
+@import "@fontsource/barlow/500.css";
+@import "@fontsource/barlow/600.css";
+@import "@fontsource/barlow-condensed/500.css";
+@import "@fontsource/barlow-condensed/600.css";
+@import "@fontsource/barlow-condensed/700.css";
+@import "@fontsource/cormorant-garamond/500.css";
+@import "@fontsource/cormorant-garamond/500-italic.css";
+@import "@fontsource/cormorant-garamond/600.css";
+@import "tailwindcss";
+@import "./tokens.css";
+
+:root {
+  --bd-font-sans: "Barlow";
+  --bd-font-display: "Barlow Condensed";
+  --bd-font-serif: "Cormorant Garamond";
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  /* Small uppercase label above a heading, led by a short rule. */
+  .eyebrow {
+    @apply inline-flex items-center gap-3 font-display font-semibold text-muted-foreground text-sm uppercase tracking-[0.2em];
+  }
+  .eyebrow::before {
+    content: "";
+    @apply h-px w-8 bg-current;
+  }
+
+  /* Photos are placeholders from the client's old site: grayscale keeps them on-brand. */
+  .photo {
+    @apply contrast-[1.05] grayscale;
+  }
+}

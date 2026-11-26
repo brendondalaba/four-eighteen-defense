@@ -1,0 +1,46 @@
+---
+type Props = {
+  label: string;
+  name: string;
+  type?: "text" | "email" | "tel" | "textarea";
+  autocomplete?: string;
+  required?: boolean;
+  placeholder?: string;
+  class?: string;
+};
+
+const {
+  label,
+  name,
+  type = "text",
+  autocomplete,
+  required = false,
+  placeholder,
+  class: className = "",
+} = Astro.props;
+const id = `field-${name}`;
+const control =
+  "w-full min-w-0 rounded-md border border-input bg-background px-3 text-base transition-colors duration-150 placeholder:text-muted-foreground hover:border-foreground/60 md:text-sm user-invalid:border-danger";
+---
+
+<div class:list={["grid gap-2", className]}>
+  <label for={id} class="font-medium text-sm leading-none">
+    {label}
+    {required ? <span class="text-muted-foreground"> *</span> : <span class="text-muted-foreground"> (optional)</span>}
+  </label>
+  {
+    type === "textarea" ? (
+      <textarea id={id} name={name} rows="5" required={required} placeholder={placeholder} class={`${control} py-2`} />
+    ) : (
+      <input
+        id={id}
+        name={name}
+        type={type}
+        autocomplete={autocomplete}
+        required={required}
+        placeholder={placeholder}
+        class={`${control} h-10 py-1`}
+      />
+    )
+  }
+</div>

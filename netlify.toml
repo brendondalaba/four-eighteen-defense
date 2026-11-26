@@ -1,0 +1,12 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# Old Wix URL for the Mission page
+[[redirects]]
+  from = "/blank"
+  to = "/mission"
+  status = 301

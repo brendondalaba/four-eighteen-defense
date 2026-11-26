@@ -1,0 +1,42 @@
+---
+import Moon from "heroicons/24/outline/moon.svg";
+import Sun from "heroicons/24/outline/sun.svg";
+---
+
+<!-- Dark is the default; the toggle switches between dark and light (no "system" state). -->
+<button
+  type="button"
+  data-theme-toggle
+  aria-label="Switch to light theme"
+  class="inline-flex size-9 items-center justify-center rounded-md text-muted-foreground transition-colors duration-150 hover:bg-accent hover:text-accent-foreground"
+>
+  <Sun class="hidden size-5 dark:block" />
+  <Moon class="size-5 dark:hidden" />
+</button>
+
+<script>
+  const root = document.documentElement;
+  const isLight = () => root.dataset.theme === "light";
+
+  function sync() {
+    for (const button of document.querySelectorAll("[data-theme-toggle]")) {
+      button.setAttribute("aria-label", isLight() ? "Switch to dark theme" : "Switch to light theme");
+    }
+  }
+
+  for (const button of document.querySelectorAll("[data-theme-toggle]")) {
+    button.addEventListener("click", () => {
+      const light = !isLight();
+      if (light) root.dataset.theme = "light";
+      else delete root.dataset.theme;
+      try {
+        if (light) localStorage.setItem("theme", "light");
+        else localStorage.removeItem("theme");
+      } catch {
+        // Storage can be blocked (private mode); the theme still applies for this visit.
+      }
+      sync();
+    });
+  }
+  sync();
+</script>
