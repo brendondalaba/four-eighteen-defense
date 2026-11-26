@@ -11,9 +11,23 @@ type Props = {
   imageAlt: string;
   /** CSS object-position for the crop, e.g. "50% 30%". */
   focus?: string;
+  /**
+   * "subject-right": the photo's subject sits on the right (e.g. the cross in the fellowship hall).
+   * On larger screens the photo is brighter and only the text side is darkened.
+   */
+  emphasis?: "default" | "subject-right";
 };
 
-const { eyebrow, title, intro, image, imageAlt, focus = "50% 50%" } = Astro.props;
+const {
+  eyebrow,
+  title,
+  intro,
+  image,
+  imageAlt,
+  focus = "50% 50%",
+  emphasis = "default",
+} = Astro.props;
+const subjectRight = emphasis === "subject-right";
 ---
 
 <section class="relative isolate overflow-hidden bg-overlay text-overlay-foreground">
@@ -24,10 +38,22 @@ const { eyebrow, title, intro, image, imageAlt, focus = "50% 50%" } = Astro.prop
     sizes="100vw"
     loading="eager"
     fetchpriority="high"
-    class="photo absolute inset-0 -z-10 size-full object-cover opacity-45"
+    class:list={[
+      "photo absolute inset-0 -z-10 size-full object-cover",
+      subjectRight ? "opacity-50 sm:opacity-85" : "opacity-45",
+    ]}
     style={`object-position: ${focus}`}
   />
-  <div class="absolute inset-0 -z-10 bg-linear-to-t from-overlay via-overlay/60 to-overlay/20"></div>
+  {
+    subjectRight ? (
+      <>
+        <div class="absolute inset-0 -z-10 bg-linear-to-r from-overlay via-overlay/85 to-overlay/0 sm:via-overlay/70" />
+        <div class="absolute inset-0 -z-10 bg-linear-to-t from-overlay via-overlay/0 to-overlay/0" />
+      </>
+    ) : (
+      <div class="absolute inset-0 -z-10 bg-linear-to-t from-overlay via-overlay/60 to-overlay/20" />
+    )
+  }
   <div class="mx-auto flex w-full max-w-6xl flex-col gap-5 px-4 pt-28 pb-16 sm:px-6 sm:pt-40 sm:pb-20 lg:px-8">
     <p class="eyebrow text-overlay-muted-foreground">{eyebrow}</p>
     <h1 class="max-w-3xl text-balance font-bold font-display text-5xl uppercase leading-[0.92] tracking-tight sm:text-7xl">
