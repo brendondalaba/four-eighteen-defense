@@ -20,7 +20,8 @@ npm run build    # static output in dist/
 | `src/styles/tokens.css` | Black-and-white, dark-first theme tokens. The only place colors live. |
 | `src/assets/brand/` | Logo SVGs used in the site (`fill="currentColor"`, so they follow the theme). |
 | `src/assets/images/` | Placeholder photos from the old site. See `docs/CONTENT-TODO.md`. |
-| `brand/` | Logo files for the client: SVG and 2000px PNG in black and white, plus the generator script. |
+| `brand/` | Logo files for the client: SVG and 2000px PNG in black and white, plus the generator scripts. |
+| `public/` | Favicons, home-screen icons and `site.webmanifest`, generated from the logo mark by `brand/source/build-icons.mjs`. |
 
 ## Brand
 

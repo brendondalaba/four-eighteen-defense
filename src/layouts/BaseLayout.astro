@@ -24,9 +24,14 @@ const ogImage = new URL("/og.png", site.url).href;
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#0b0b0b" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <!-- Icons: generated from the logo mark by brand/source/build-icons.mjs -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="apple-mobile-web-app-title" content="4:18 Defense" />
+    <meta name="application-name" content="4:18 Defense" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
