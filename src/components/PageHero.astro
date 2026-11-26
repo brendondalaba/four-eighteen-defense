@@ -40,14 +40,14 @@ const subjectRight = emphasis === "subject-right";
     fetchpriority="high"
     class:list={[
       "photo absolute inset-0 -z-10 size-full object-cover",
-      subjectRight ? "opacity-50 sm:opacity-85" : "opacity-45",
+      subjectRight ? "opacity-65 sm:opacity-85" : "opacity-45",
     ]}
     style={`object-position: ${focus}`}
   />
   {
     subjectRight ? (
       <>
-        <div class="absolute inset-0 -z-10 bg-linear-to-r from-overlay via-overlay/85 to-overlay/0 sm:via-overlay/70" />
+        <div class="absolute inset-0 -z-10 bg-linear-to-r from-overlay via-overlay/70 to-overlay/0" />
         <div class="absolute inset-0 -z-10 bg-linear-to-t from-overlay via-overlay/0 to-overlay/0" />
       </>
     ) : (
