@@ -34,10 +34,21 @@ The Calvin, Westminster Larger Catechism (Q. 135) and Thomas Watson quotes check
 
 ## Other
 
-- **Form notifications:** the email address(es) that should receive training inquiries (Netlify → Forms).
+- **Inquiry email:** the address that should receive training inquiries. Needed for the launch steps below.
 - **Public contact details** (optional): phone, email, service area. The old site listed none.
 - **About / instructors** (optional): names and credentials of the officers who lead training would add a lot of
   credibility.
 - **Logo approval:** the redrawn SVG set is in `brand/`. Confirm it with the client.
 - **Copy edits made:** fixed "it's use" → "its use" and a stray space in the Organizing pillar; light rewording to
   split long sentences into session summaries and topic lists on the Training page.
+
+## Launch checklist (after the client approves the site)
+
+The contact form does nothing until these are done: Netlify Forms is currently **not enabled** on the `418defense`
+site, so submissions are neither stored nor emailed.
+
+1. In Netlify, open the `418defense` site → **Forms** and enable form detection.
+2. Trigger a redeploy so Netlify detects the `training-inquiry` form.
+3. Under **Forms → Form notifications**, add an email notification to the client's inquiry address.
+4. Submit a test inquiry on the live site and confirm the email arrives.
+5. Connect the custom domain (`418defense.com` / `www`) in Netlify and update DNS away from Wix.
