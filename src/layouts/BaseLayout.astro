@@ -13,7 +13,10 @@ type Props = {
 const { title, description = site.description } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Church Security Training`;
 const canonical = new URL(Astro.url.pathname, site.url).href;
-const ogImage = new URL("/og.png", site.url).href;
+// Share previews must load from a host that serves this build. Netlify sets URL to the site's
+// primary address (the netlify.app one until the custom domain is moved over).
+const ogImage = new URL("/og.png", import.meta.env.URL ?? site.url).href;
+const ogImageAlt = "4:18 Defense logo";
 ---
 
 <html lang="en">
@@ -39,7 +42,13 @@ const ogImage = new URL("/og.png", site.url).href;
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
     <slot name="head" />
 
     <!-- Runs before first paint: the site is dark unless the visitor chose light. -->
