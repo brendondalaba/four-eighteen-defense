@@ -6,7 +6,9 @@ Items the client needs to provide or confirm before launch.
 
 All five photos in `src/assets/images/` came from the old Wix site and are AI-generated (garbled text on shirts,
 signs and the whiteboard). They are shown in grayscale with dark overlays to keep them on-brand and hide the worst
-artifacts. Replace them with real photos of 4:18 Defense trainings as they become available, keeping the same file
+artifacts. The most obvious AI giveaways have also been retouched out: the gibberish whiteboard text, the misspelled
+"SECURITY" shirt patches and door plaques (now blank), the garbled background sign in the entrance photo, and the
+bulletin-board papers on the right edge of the hallway photo (now out of focus). Replace them with real photos of 4:18 Defense trainings as they become available, keeping the same file
 names to avoid code changes:
 
 | File | Used on | Ideal replacement |
