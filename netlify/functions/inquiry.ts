@@ -96,6 +96,12 @@ async function handle(request: Request): Promise<Outcome> {
   if (!EMAIL.test(submissions.form_field_cf41 ?? "")) {
     return invalid("Please enter a valid email address.");
   }
+  const phone = submissions.form_field_5dcf;
+  if (phone) {
+    const formatted = formatPhone(phone);
+    if (!formatted) return invalid("Please enter a 10-digit phone number.");
+    submissions.form_field_5dcf = formatted;
+  }
 
   const apiKey = Netlify.env.get("WIX_API_KEY");
   const siteId = Netlify.env.get("WIX_SITE_ID");
@@ -136,6 +142,14 @@ async function handle(request: Request): Promise<Outcome> {
 function text(form: FormData, name: string): string {
   const value = form.get(name);
   return typeof value === "string" ? value.trim() : "";
+}
+
+/** A US number as 555-555-5555, or null if it isn't 10 digits (an optional leading 1 is dropped). */
+function formatPhone(value: string): string | null {
+  if (/[^\d\s()+.-]/.test(value)) return null;
+  const digits = value.replace(/\D/g, "").replace(/^1(\d{10})$/, "$1");
+  if (digits.length !== 10) return null;
+  return `${digits.slice(0, 3)}-${digits.slice(3, 6)}-${digits.slice(6)}`;
 }
 
 function invalid(message: string): Outcome {

@@ -19,6 +19,8 @@ const {
   class: className = "",
 } = Astro.props;
 const id = `field-${name}`;
+// Phone fields take US numbers only; the script below formats them as (555) 555-5555 while typing.
+const isPhone = type === "tel";
 const control =
   "w-full min-w-0 rounded-md border border-input bg-background px-3 text-base transition-colors duration-150 placeholder:text-muted-foreground hover:border-foreground/60 md:text-sm user-invalid:border-danger";
 ---
@@ -38,9 +40,44 @@ const control =
         type={type}
         autocomplete={autocomplete}
         required={required}
-        placeholder={placeholder}
+        placeholder={placeholder ?? (isPhone ? "(555) 555-5555" : undefined)}
+        inputmode={isPhone ? "tel" : undefined}
+        pattern={isPhone ? "\\(\\d{3}\\) \\d{3}-\\d{4}" : undefined}
+        data-phone={isPhone ? "" : undefined}
         class={`${control} h-10 py-1`}
       />
     )
   }
 </div>
+
+<script>
+  const PHONE_MESSAGE = "Enter a 10-digit phone number, like (555) 555-5555.";
+
+  /** Digits only; drops a leading US country code (1) from 11-digit numbers; at most 10. */
+  function phoneDigits(value: string) {
+    const digits = value.replace(/\D/g, "");
+    return (digits.length === 11 && digits.startsWith("1") ? digits.slice(1) : digits).slice(0, 10);
+  }
+
+  function formatPhone(digits: string) {
+    if (digits.length < 4) return digits.length ? `(${digits}` : "";
+    if (digits.length < 7) return `(${digits.slice(0, 3)}) ${digits.slice(3)}`;
+    return `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
+  }
+
+  for (const input of document.querySelectorAll<HTMLInputElement>("input[data-phone]")) {
+    input.addEventListener("input", () => {
+      // Keep the caret after the same number of digits, so editing mid-number doesn't jump to the end.
+      const caret = input.selectionStart ?? input.value.length;
+      const digitsBeforeCaret = phoneDigits(input.value.slice(0, caret)).length;
+      const formatted = formatPhone(phoneDigits(input.value));
+      input.value = formatted;
+      let position = 0;
+      for (let seen = 0; position < formatted.length && seen < digitsBeforeCaret; position++) {
+        if (/\d/.test(formatted.charAt(position))) seen++;
+      }
+      input.setSelectionRange(position, position);
+      input.setCustomValidity(input.validity.patternMismatch ? PHONE_MESSAGE : "");
+    });
+  }
+</script>
