@@ -51,7 +51,7 @@ const classes = [base, variants[variant], sizes[size], className].join(" ");
       <slot />
     </a>
   ) : (
-    <button type={type} class={classes}>
+    <button type={type} class={classes} {...rest}>
       <slot />
     </button>
   )
