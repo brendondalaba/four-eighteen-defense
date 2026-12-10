@@ -2,7 +2,11 @@ import type { APIRoute } from "astro";
 import { site } from "@/data/site";
 
 // Pages that shouldn't be indexed.
-const EXCLUDED = new Set(["/404/", "/contact-us/thanks/"]);
+const EXCLUDED = new Set([
+  "/404/",
+  "/contact-us/thanks/",
+  "/contact-us/error/",
+]);
 
 // Every page in src/pages becomes a URL, written the way the canonical tags write it (trailing slash).
 const paths = Object.keys(import.meta.glob("./**/*.astro"))

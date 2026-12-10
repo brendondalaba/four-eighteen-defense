@@ -1,0 +1,26 @@
+---
+import ArrowLeft from "heroicons/24/outline/arrow-left.svg";
+import ExclamationTriangle from "heroicons/24/outline/exclamation-triangle.svg";
+import Button from "@/components/Button.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<!-- Shown only when the form is posted without JavaScript and sending fails. -->
+<BaseLayout title="Inquiry Not Sent" description="Your inquiry to 4:18 Defense could not be sent.">
+  <meta name="robots" content="noindex" slot="head" />
+  <section class="mx-auto flex w-full max-w-2xl flex-col items-center gap-6 px-4 py-28 text-center sm:px-6 sm:py-40">
+    <ExclamationTriangle class="size-12" aria-hidden="true" />
+    <p class="eyebrow">Inquiry Not Sent</p>
+    <h1 class="text-balance font-bold font-display text-5xl uppercase leading-[0.92] tracking-tight sm:text-6xl">
+      Something went wrong.
+    </h1>
+    <p class="text-lg text-muted-foreground leading-8">
+      Your inquiry didn't reach us. Go back to the form and try again in a moment; your browser's back button usually
+      keeps what you typed.
+    </p>
+    <Button href="/contact-us">
+      <ArrowLeft />
+      Back to the Form
+    </Button>
+  </section>
+</BaseLayout>

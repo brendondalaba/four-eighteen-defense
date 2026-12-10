@@ -33,6 +33,10 @@ npm run build    # static output in dist/
 
 ## Contact form
 
-The form on `/contact-us` (`name="training-inquiry"`, with a honeypot field) redirects to `/contact-us/thanks`. It
-is **not connected yet**: submissions should go to the client's existing Wix form so they show up in the Wix
-dashboard. See `docs/CONTENT-TODO.md`.
+The form on `/contact-us` posts to a Netlify Function, `netlify/functions/inquiry.ts` (served at `/api/inquiry`). It
+checks the fields and the honeypot, then creates a submission on the client's Wix form through the Wix Forms API, so
+inquiries show up in the Wix dashboard and Wix's own notification emails go out. Success goes to `/contact-us/thanks`;
+with JavaScript, errors show inline on the form (without it, `/contact-us/error`).
+
+Netlify environment variables: `WIX_API_KEY`, `WIX_SITE_ID`, `WIX_FORM_ID`. If a field is added or renamed on the Wix
+form, update the field-key map at the top of the function. Failures are logged in Netlify's function logs.

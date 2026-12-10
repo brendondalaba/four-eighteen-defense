@@ -41,12 +41,12 @@ The Calvin, Westminster Larger Catechism (Q. 135) and Thomas Watson quotes check
 - **Copy edits made:** fixed "it's use" → "its use" and a stray space in the Organizing pillar; light rewording to
   split long sentences into session summaries and topic lists on the Training page.
 
-## Contact form (not connected)
+## Contact form
 
-The site is live on Netlify at `418defense.com` (DNS moved off Wix). The contact form on `/contact-us` posts to
-Netlify Forms, but form detection is **not enabled** on the `418defense` Netlify site, so submissions are currently
-neither stored nor emailed.
+The site is live on Netlify at `418defense.com` (DNS moved off Wix). The contact form sends each inquiry to the
+client's existing Wix form through `netlify/functions/inquiry.ts` (see the README). The Wix API key, site ID and form
+ID are set as Netlify environment variables.
 
-Plan: send each submission to the client's existing Wix form, so inquiries land in the Wix Forms dashboard as they
-did on the old site. The fields already match. Still needed to connect it: Wix access for the client's site (API key
-and site ID, or a collaborator invite) and the ID of the Wix form.
+To confirm after deploying: submit a test inquiry with your own email, then check that it appears in the Wix Forms
+dashboard and that Wix's "Form submitted" automations fire (the owner email, the push notification, and the
+confirmation email to the submitter).

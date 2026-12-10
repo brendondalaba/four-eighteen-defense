@@ -28,5 +28,5 @@ Astro + Tailwind CSS v4 + TypeScript, scaffolded from bd-style.
 - Photos are AI-generated placeholders; keep the `photo` class (grayscale). Outstanding client items:
   `docs/CONTENT-TODO.md`.
 - Live on Netlify (`netlify.toml`) at 418defense.com. The old Wix site was only a content starting point; no need to
-  match its URLs. The contact form isn't connected yet: submissions are meant to land in the client's Wix Forms
-  dashboard (see `docs/CONTENT-TODO.md`).
+  match its URLs. The contact form posts to `netlify/functions/inquiry.ts`, which files it on the client's Wix form
+  (Wix handles storage and notification emails). Wix field keys are mapped in that function.

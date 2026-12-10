@@ -58,18 +58,17 @@ const next = [
     </div>
 
     <!--
-      Netlify Forms: Netlify detects this form in the built HTML (data-netlify) and emails submissions
-      to the addresses set under Site configuration → Forms → Form notifications.
+      Posts to the inquiry function (netlify/functions/inquiry.ts), which files it on the client's Wix form.
+      Works without JS (redirects to /thanks or /error); the script below sends it in the background instead
+      so errors show inline and nothing typed is lost.
     -->
     <form
       name="training-inquiry"
       method="POST"
-      action="/contact-us/thanks"
-      data-netlify="true"
-      netlify-honeypot="website"
+      action="/api/inquiry"
       class="flex flex-col gap-6 rounded-xl border bg-surface p-6 text-surface-foreground sm:p-10"
+      data-inquiry-form
     >
-      <input type="hidden" name="form-name" value="training-inquiry" />
       <p class="hidden">
         <label>Leave this field empty <input name="website" tabindex="-1" autocomplete="off" /></label>
       </p>
@@ -95,6 +94,8 @@ const next = [
         />
       </div>
 
+      <p role="alert" class="hidden rounded-lg bg-danger px-4 py-3 text-danger-foreground text-sm" data-inquiry-error></p>
+
       <div class="flex flex-col gap-4 border-t pt-6 sm:flex-row sm:items-center sm:justify-between">
         <p class="flex items-center gap-2 text-muted-foreground text-xs">
           <LockClosed class="size-4 shrink-0" aria-hidden="true" />
@@ -108,3 +109,42 @@ const next = [
     </form>
   </section>
 </BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("[data-inquiry-form]");
+  const error = form?.querySelector<HTMLElement>("[data-inquiry-error]");
+  const submit = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+  const FALLBACK = "Something went wrong sending your inquiry. Please try again in a moment.";
+
+  function showError(message: string) {
+    if (!error) return;
+    error.textContent = message;
+    error.classList.remove("hidden");
+  }
+
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    error?.classList.add("hidden");
+    if (submit) submit.disabled = true;
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new FormData(form),
+      });
+      if (response.ok) {
+        window.location.assign("/contact-us/thanks/");
+        return;
+      }
+      const data: unknown = await response.json().catch(() => null);
+      const message =
+        data && typeof data === "object" && "message" in data && typeof data.message === "string"
+          ? data.message
+          : FALLBACK;
+      showError(message);
+    } catch {
+      showError(FALLBACK);
+    }
+    if (submit) submit.disabled = false;
+  });
+</script>
