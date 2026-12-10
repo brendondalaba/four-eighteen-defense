@@ -13,7 +13,8 @@
     "astro": "astro",
     "check": "biome check && astro check",
     "lint": "biome check",
-    "format": "biome check --write"
+    "format": "biome check --write",
+    "contrast": "node scripts/contrast.mjs"
   },
   "dependencies": {
     "@fontsource/barlow": "^5.3.0",
