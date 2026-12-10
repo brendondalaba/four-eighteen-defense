@@ -14,7 +14,7 @@ npm run build    # static output in dist/
 
 | Path | What |
 | --- | --- |
-| `src/pages/` | One file per page. URLs match the old Wix site, except `/blank` → `/mission` (301 in `netlify.toml`). |
+| `src/pages/` | One file per page. `netlify.toml` keeps one old Wix URL working: `/blank` → `/mission` (301). |
 | `src/data/` | Site config, nav, and the program content (sessions, formats, pillars) shared across pages. |
 | `src/components/` | Header, footer, buttons, hero, CTA band, form field, threat-level meter. |
 | `src/styles/tokens.css` | Black-and-white, dark-first theme tokens. The only place colors live. |
@@ -33,6 +33,6 @@ npm run build    # static output in dist/
 
 ## Contact form
 
-The form on `/contact-us` uses Netlify Forms (`name="training-inquiry"`, with a honeypot field). After the first
-deploy, set notification emails in Netlify under **Forms → Form notifications**. Submissions redirect to
-`/contact-us/thanks`.
+The form on `/contact-us` (`name="training-inquiry"`, with a honeypot field) redirects to `/contact-us/thanks`. It
+is **not connected yet**: submissions should go to the client's existing Wix form so they show up in the Wix
+dashboard. See `docs/CONTENT-TODO.md`.

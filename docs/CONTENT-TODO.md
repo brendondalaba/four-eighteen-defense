@@ -1,6 +1,6 @@
 # Content to collect from 4:18 Defense
 
-Items the client needs to provide or confirm before launch.
+The site is live. These are items the client still needs to provide or confirm.
 
 ## Photos (placeholders in use)
 
@@ -34,7 +34,6 @@ The Calvin, Westminster Larger Catechism (Q. 135) and Thomas Watson quotes check
 
 ## Other
 
-- **Inquiry email:** the address that should receive training inquiries. Needed for the launch steps below.
 - **Public contact details** (optional): phone, email, service area. The old site listed none.
 - **About / instructors** (optional): names and credentials of the officers who lead training would add a lot of
   credibility.
@@ -42,13 +41,12 @@ The Calvin, Westminster Larger Catechism (Q. 135) and Thomas Watson quotes check
 - **Copy edits made:** fixed "it's use" → "its use" and a stray space in the Organizing pillar; light rewording to
   split long sentences into session summaries and topic lists on the Training page.
 
-## Launch checklist (after the client approves the site)
+## Contact form (not connected)
 
-The contact form does nothing until these are done: Netlify Forms is currently **not enabled** on the `418defense`
-site, so submissions are neither stored nor emailed.
+The site is live on Netlify at `418defense.com` (DNS moved off Wix). The contact form on `/contact-us` posts to
+Netlify Forms, but form detection is **not enabled** on the `418defense` Netlify site, so submissions are currently
+neither stored nor emailed.
 
-1. In Netlify, open the `418defense` site → **Forms** and enable form detection.
-2. Trigger a redeploy so Netlify detects the `training-inquiry` form.
-3. Under **Forms → Form notifications**, add an email notification to the client's inquiry address.
-4. Submit a test inquiry on the live site and confirm the email arrives.
-5. Connect the custom domain (`418defense.com` / `www`) in Netlify and update DNS away from Wix.
+Plan: send each submission to the client's existing Wix form, so inquiries land in the Wix Forms dashboard as they
+did on the old site. The fields already match. Still needed to connect it: Wix access for the client's site (API key
+and site ID, or a collaborator invite) and the ID of the Wix form.

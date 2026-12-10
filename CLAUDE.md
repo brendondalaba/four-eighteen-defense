@@ -27,4 +27,6 @@ Astro + Tailwind CSS v4 + TypeScript, scaffolded from bd-style.
 - Icons: heroicons 24/outline imported as SVG components. No other icon sets.
 - Photos are AI-generated placeholders; keep the `photo` class (grayscale). Outstanding client items:
   `docs/CONTENT-TODO.md`.
-- Deploy: Netlify (`netlify.toml`); contact form is Netlify Forms. Keep old Wix URLs working.
+- Live on Netlify (`netlify.toml`) at 418defense.com. The old Wix site was only a content starting point; no need to
+  match its URLs. The contact form isn't connected yet: submissions are meant to land in the client's Wix Forms
+  dashboard (see `docs/CONTENT-TODO.md`).
