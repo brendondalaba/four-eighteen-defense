@@ -38,5 +38,8 @@ checks the fields and the honeypot, then creates a submission on the client's Wi
 inquiries show up in the Wix dashboard and Wix's own notification emails go out. Success goes to `/contact-us/thanks`;
 with JavaScript, errors show inline on the form (without it, `/contact-us/error`).
 
-Netlify environment variables: `WIX_API_KEY`, `WIX_SITE_ID`, `WIX_FORM_ID`. If a field is added or renamed on the Wix
-form, update the field-key map at the top of the function. Failures are logged in Netlify's function logs.
+Netlify environment variables: `WIX_API_KEY`, `WIX_SITE_ID`, `WIX_FORM_ID`. The API key needs **Wix Forms** site
+permissions (basic permissions alone get a 403); after changing a variable, redeploy so the function picks it up. If a
+field is added or renamed on the Wix form, update the field-key map at the top of the function. The phone field takes
+US numbers only and is sent to Wix as `555-555-5555`. Failures are logged in Netlify under Logs → Functions →
+inquiry.

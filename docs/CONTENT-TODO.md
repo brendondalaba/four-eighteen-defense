@@ -47,6 +47,6 @@ The site is live on Netlify at `418defense.com` (DNS moved off Wix). The contact
 client's existing Wix form through `netlify/functions/inquiry.ts` (see the README). The Wix API key, site ID and form
 ID are set as Netlify environment variables.
 
-To confirm after deploying: submit a test inquiry with your own email, then check that it appears in the Wix Forms
-dashboard and that Wix's "Form submitted" automations fire (the owner email, the push notification, and the
-confirmation email to the submitter).
+Verified on the live site (Dec 2026): submissions, including a formatted phone number, land in the Wix submissions
+table and the Wix push notification fires. Still to confirm: the owner email ("New submission received for 4:18
+Defense Contact Form") and the confirmation email to the submitter arrive.
