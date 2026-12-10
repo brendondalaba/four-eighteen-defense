@@ -27,7 +27,8 @@ const ogImageAlt = "4:18 Defense logo";
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#0a0a0a" />
+    <!-- Browser UI color: the `background` token as hex (meta tags can't read CSS). Swapped by the theme toggle. -->
+    <meta name="theme-color" content="#070707" data-dark="#070707" data-light="#fafafa" />
     <!-- Icons: generated from the logo mark by brand/source/build-icons.mjs -->
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -56,6 +57,8 @@ const ogImageAlt = "4:18 Defense logo";
       try {
         if (localStorage.getItem("theme") === "light") {
           document.documentElement.dataset.theme = "light";
+          const meta = document.querySelector('meta[name="theme-color"]');
+          meta.content = meta.dataset.light;
         }
       } catch {}
     </script>
